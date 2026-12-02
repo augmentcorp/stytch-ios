@@ -62,9 +62,15 @@ public extension AuthenticationFactor {
         rawData["delivery_method"].stringValue
     }
 
-    /// Whether this factor was last authenticated more than one hour ago.
-    var isStale: Bool {
+    /// Whether this factor was last authenticated more than one hour ago, which is when Stytch considers a factor stale.
+    var isStaleForStytch: Bool {
         let oneHour: TimeInterval = 60 * 60
-        return Date().timeIntervalSince(lastAuthenticatedAt) > oneHour
+        return isStale(forTimeInterval: oneHour)
+    }
+
+    /// Whether this factor was last authenticated longer ago than the given time interval.
+    func isStale(forTimeInterval timeInterval: TimeInterval) -> Bool {
+        let timeIntervalSinceLastAuthenticated = Date().timeIntervalSince(lastAuthenticatedAt)
+        return timeIntervalSinceLastAuthenticated > timeInterval
     }
 }
