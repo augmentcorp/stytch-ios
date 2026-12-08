@@ -39,10 +39,10 @@ extension PasskeysClient {
                 }
             } catch {
                 #if !os(tvOS)
-                if #available(iOS 18.0, macOS 15.0, *),
-                   let authorizationError = error as? ASAuthorizationError,
-                   authorizationError.code == .matchedExcludedCredential {
-                    throw StytchSDKError.passkeyAlreadyRegistered
+                if #available(iOS 18.0, macOS 15.0, *) {
+                    if let authorizationError = error as? ASAuthorizationError, authorizationError.code == .matchedExcludedCredential {
+                        throw StytchSDKError.passkeyAlreadyRegistered
+                    }
                 }
                 #endif
                 throw error
